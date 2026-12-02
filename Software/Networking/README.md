@@ -145,4 +145,24 @@ nettime.c has been corrected. It is now set for UTC. With proper 'Time Zone'
 setting (with 'tune' or ktune) in your uniflex image the date is now correct.
 
 =============================================================================
+[2026-12-02]
+created n2f.c and n2f.c. These are decendants of w2n.c and n2r.c.
+n2f (net to file) and f2n (file to net) have 3 command line options:
+
+-p <port nummer on server>
+-i <IP of server>
+-b <0/1/2>           specify buffer size 0=512/1=1024/2=2048
+
+'p' and 'i' can also be set via environment (.ENVIRON in home directory)
+
+*** f2n and n2f only work on kernel versions 16 and up ***
+/lib/clib.l should be updated to clib.l.261202 or later
+=============================================================================
+[2026-12-02]
+updated socklib.t and clib.l.261202 with new function
+
+=============================================================================
+
+
+
 
