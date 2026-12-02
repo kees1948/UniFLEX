@@ -1,33 +1,47 @@
 <pre>
+
+[2026-05-16]
+
+Created a new archive for UniFLEX 16.00 and up. In this version the interface 
+for the fifo access has been changed. You _NEED_ to update your ROM's for 
+NWP, IOP and UIO here. Use the hex files found in this repository.      
+
+==============================================================================
+
 [2026-01-21]
 
 Since I have made some changes and improvements in the code that affect both, kernel
-and nwtork/iop, I have started a new actual source tree:  usrc_63
-
-usrc_63_2025 contains the source tree up to the end of 2025, but it will not be updated
-any more. (real bugs _will_ be corrected though) and has been moved higher up
+and nwtork/iop, I have started a new actual source tree:  usrc_63_16
 
 **************************************************
 This is a near realtime version of my kernel build 
 
-***  check the contents of usrc_63_XXXX/mach_m1/sysconfig.h first ***
-***  it is Mine and may not suit your requirements                ***
+***  check the contents of usrc_63_XX/mach_m1/sysconfig.h first ***
+***  it is Mine and may not suit your enviroment                ***
 
+[2026-11-30]
 
-*** As in this source tree there have been changes in the communication via the DPR, ***
-*** you SHOULD renew ROM's in CPU09GPP and CPU09IOP boards!                          ***
+The new version of the networking code appears to work (again). Now changing
+settings in sysconfig.h no longer requires you to rebuild kernel and machine
+files.
 
+All the networking code has been moved to ./mach_m1 and socket.t contains now
+all the code. 'wzdrvr.t' has been eliminated.
 
+The socket read and write code now accomodates with larger buffers.
 
+IMPORTANT: 
+If you move over to this newer kernel code, you should _RENEW_ all the 
+GPP and IOP ROM's as well as the communication protocol has been changed.
 
-There may be bugs in the newer networking code, but for the most it works!
-
-But if you want to follow the progress it is a nice place and I wil regularely 
+ 
+==============================================================================
+If you want to follow the progress it is a nice place and I wil regularely 
 update the contents. It includes also some expermintal excersises.
 
-On Linx:     nc -l  -p 32100 |tar xvf -
+On Linx:     nc -l  -p 32100 |tar xvf - >uf_archive.tar
 
-On UniFLEX:  tar cvf - usrc_63 |w2sock
+On UniFLEX:  tar cvfU - usrc_63 |w2sock
 
 It took about 2 and a half minute to transfer 479 files and directories with
 a total size of about 3.8 MB, which is a nice speed. We are spoiled by nowadays
@@ -102,12 +116,5 @@ source tree.
 [2025-05-19]
 
 Modified the gtid call that it returns the ppid in X
-
-[2026-05-16]
-
-Created a new archive for UniFLEX 16.00 and up. In this version the interface 
-for the fifo access has been changed. You _NEED_ to update your ROM's for 
-NWP, IOP and UIO here. Use the hex files found in this repository.      
-
 
 </pre>
