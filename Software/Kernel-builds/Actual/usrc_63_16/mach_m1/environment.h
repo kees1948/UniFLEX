@@ -1,1 +1,1 @@
- lib ./sysconfig.h lib ../include/title.h lib ../include/params.h data
+ lib ./sysconfig.h lib ../include/title.h lib ../include/params.h lib ../include/macdefs.h data
