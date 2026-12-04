@@ -1,0 +1,53 @@
+These are pre-build kernels (binary)
+
+
+ 
+uniflex1:
+         Configuration: CPU09 System, 6309/K10/IDE/LOOP/PTY/DBG/ 
+uniflex2:
+         Configuration: CPU09 System, 6309/K10/IDE/LOOP/PTY/DBG/FLP/ 
+uniflex3:
+         Configuration: CPU09 System, 6309/K10/IDE/LOOP/PTY/DBG/NET/ 
+uniflex4:
+         Configuration: CPU09 System, 6309/K10/IDE/LOOP/PTY/DBG/SHM/NET/ 
+uniflex5:
+         Configuration: CPU09 System, 6309/K10/IDE/LOOP/PTY/DBG/NET/NBLK/ 
+uniflex6:
+         Configuration: CPU09 System, 6309/K10/IDE/LOOP/PTY/DBG/FLP/NET/
+ 
+Load maps:
+ 
+uniflex1 
+5000-a2b3
+a2b4-a46d
+a46e-aa66
+a46e
+uniflex2
+5000-a624
+a625-a7e2
+a7e3-addb
+a7e3
+uniflex3
+5000-ac00
+ac01-adfd
+adfe-b3f6
+adfe
+uniflex4
+5000-ac00
+ac01-ae01
+ae02-b42c
+ae02
+uniflex5
+5000-af95
+af96-b1bb
+b1bc-b7b4
+b1bc
+uniflex6
+5000-af75
+af76-b176
+b177-b76f
+b177
+
+NWP.S1 is the GPP ROM for networking interface (09NET)
+FLP.S1 is the GPP rom for the floppy interface (09FLP)
+IOP.s1 is the rom for the IO processor CPU09IOP
