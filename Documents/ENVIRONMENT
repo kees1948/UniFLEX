@@ -1,0 +1,43 @@
+
+                ENVIRONMENT 
+
+
+As Uniflex 6809 has no 'environment' build in it's code and
+sometimes utilities need this kind of information I have
+created a substitute.
+
+Create a file  .ENVIRON in your _HOME_ directory. This is the
+directory which is in /etc/log/password in the 4th field.
+
+root::0:/root:
+kees::1000:/home/kees:
+
+Important: for it to be accepted by the the getenv() C call the
+file permissions for .ENVIRON _MUST_ have most permission bits off.
+
+-rw---- 1 root        120 Dec 04 13:54 /root/.ENVIRON
+
+Only -r----- and -rw---- are accepted.
+
+Format of .ENVIRON is simple, i.e.:
+
+NC_IP=192.168.178.60
+NC_PORT=32100
+PRINT_IP=192.168.178.59
+PRINT_PORT=32180
+PTYS_PORT=12345
+PTYS_DEV=/dev/ptys05
+TZ=-60
+
+So your C code can get that information with a call like:
+
+f2n.c:    if ( ((envptr = getenv("NC_IP")) != NULL) )
+f2n.c:    if ( ((envptr = getenv("NC_PORT")) != NULL) )
+
+If the strings is not found, NULL is returned, which can be
+tested and acted upon.
+
+
+
+
+
