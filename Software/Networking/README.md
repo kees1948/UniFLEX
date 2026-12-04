@@ -170,6 +170,7 @@ corrrected. For this to work properly, use tune/ktune to set the
 Time Zone (minutes East of UTC) to 0 and add line "TZ=<your value> to the 
 environment file.
 
+If you build your kernels yourself, set 'stmz' to '0' in ./mach_m1/ucontab.t
 =============================================================================
 
 
