@@ -46,3 +46,9 @@ properly. It sleeps after a few failed attempts, it honors 'nologin'.
 
 updated clib.l with clib.l.260317. it has updated getenv, socklib and more
 
+[2026-12-04]
+
+updated tar.c (2024-0-20) with fix from Paul Jacobs. The fix prevents 'tar'
+from accessing device files as that may hang a system if run from root.
+
+
