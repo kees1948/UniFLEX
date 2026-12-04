@@ -1,0 +1,112 @@
+
+SNTP(1)                   UniFLEX User Commands                   SNTP(1)
+
+NAME
+     sntp - set the system clock from an NTP time server
+
+SYNOPSIS
+     sntp [-n] [server]
+
+DESCRIPTION
+     sntp asks an NTP time server for the current time over UDP port
+     123 and sets the UniFLEX clock to it. It replaces nettime, which
+     reads a text date over TCP from one fixed server.
+
+     sntp sends one 48-byte SNTP request, waits for the reply, takes
+     the seconds from the reply's transmit timestamp (rounded to the
+     nearest second), converts from the NTP epoch (1900) to the
+     UniFLEX epoch (1980), applies the time zone offset, prints the
+     result and sets the clock.
+
+     Setting the clock needs root.
+
+OPTIONS
+     -n      Query only. Print the date and time, but do not set the
+             clock. Any user can run sntp -n.
+
+ARGUMENTS
+     server  The time server, as a dotted IP address (192.168.3.1)
+             or a host name from /etc/hosts. There is no DNS lookup.
+             The default is 216.239.35.0 (time.google.com).
+
+ENVIRONMENT
+     TZ      Time zone offset in minutes west of UTC, read with
+             getenv() from the user's .ENVIRON file:
+
+                  TZ=300     Eastern Standard Time (EST)
+                  TZ=240     Eastern Daylight Time (EDT)
+                  TZ=0       UTC
+                  TZ=-60     Central European Time (CET)
+
+             With no TZ, sntp uses TZ_OFFSET compiled into the source
+             (0, UTC). There is no automatic daylight saving change;
+             edit TZ in March and November.
+
+FILES
+     $HOME/.ENVIRON      Holds TZ. Must be owned by the user, with
+                         permissions -rw----- or -r------ at most, or
+                         getenv() ignores it. A .ENVIRON in the
+                         current directory is also read.
+     /etc/hosts          Host names for the server argument.
+     /etc/init.control   Run sntp here at boot, in place of nettime.
+                         At boot sntp runs as root, so TZ comes from
+                         root's home .ENVIRON.
+
+OUTPUT
+     sntp: <server> says <yyyy-mm-dd> <hh:mm:ss> (TZ <minutes>)
+
+EXAMPLES
+     sntp -n
+          Show the time from time.google.com without setting the
+          clock.
+
+     sntp 192.168.3.1
+          Set the clock from the local gateway.
+
+     sntp -n 192.168.3.1
+          Show the gateway's time only.
+
+DIAGNOSTICS
+     Exit status is 0 on success and 1 on any error.
+
+     usage: sntp [-n] [server]
+          An option other than -n was given.
+     sntp: socket open error
+          No UDP socket could be opened; check that the network
+          is up (ifconfig).
+     sntp: bind error
+          The local UDP port (12300) could not be bound.
+     sntp: can't find <server>
+          The name is not in /etc/hosts, or the address is bad.
+     sntp: send error
+          The request could not be sent.
+     sntp: no reply from <server>
+          The reply was shorter than 48 bytes.
+     sntp: bad reply from <server>
+          The reply was not a server reply, or the server refused
+          (stratum 0).
+     sntp: empty timestamp
+          The server sent a zero transmit timestamp.
+     sntp: stime failed (are you root?)
+          The clock could not be set; run as root.
+
+NOTES
+     The kernel has its own time zone setting, the ktune field
+     "time zone w.r.t. UTC in minutes". Kees's kernels ship with it
+     set to -60 (CET), which makes date show an hour more than sntp
+     sets. Set that field to 0 in the kernel you boot, and keep the
+     offset in TZ only. Setting both applies the offset twice.
+
+     recvfrom blocks. If no reply comes, sntp waits until it is
+     interrupted with Control-C. A server on the local network,
+     such as the gateway, is the most reliable choice.
+
+     The UniFLEX clock is often off by 12 hours or more at power-up,
+     so run sntp from /etc/init.control on every boot.
+
+     Accuracy is to the nearest second. sntp does not correct for
+     network delay.
+
+SEE ALSO
+     date(1), nettime(1), ktune(8), ifconfig(8), getenv(3)
+     

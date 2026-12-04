@@ -162,6 +162,15 @@ n2f (net to file) and f2n (file to net) have 3 command line options:
 updated socklib.t and clib.l.261202 with new function
 
 =============================================================================
+[2026-12-04]
+posted sntp.c and sntp.1. These files are created by Paul Jacobs. They are
+an update for nettime. The sntp program uses the .ENVIRON file in the user
+home directory to learn the TZ setting for your system and sets the time
+corrrected. For this to work properly, use tune/ktune to set the
+Time Zone (minutes East of UTC) to 0 and add line "TZ=<your value> to the 
+environment file.
+
+=============================================================================
 
 
 
