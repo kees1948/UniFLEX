@@ -1,6 +1,6 @@
 <pre>
  
-    GoTek UniFLEX software DSK files as on 2026-10-19.
+    GoTek UniFLEX software DSK files as on 2026-12-11.
 
 Software.zip:
    Help
@@ -25,6 +25,7 @@ Note:
 
      nhelp is under construction.
      
+     The 'update' will retain the file date and set the correct owner.
 
 </pre>
 
