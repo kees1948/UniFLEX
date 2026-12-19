@@ -1,6 +1,6 @@
 <pre>
  
-    GoTek UniFLEX software DSK files as on 2026-12-12.
+    GoTek UniFLEX software DSK files as on 2026-12-19.
 
 Software.zip:
    Help
@@ -10,7 +10,7 @@ Software.zip:
        nhelp  - Network & Communication commands
        shelp  - Sculptor commands (updated)
    tools-assembly
-   tools-bin +(dir, portbaud14, tranfer, tuff, usage)
+   tools-bin +(dir, portbaud14, tranfer, tuff, usage, cp)
    tools-C -(.zip, .pdf)
    Transfer
    Miscellaneous
@@ -25,7 +25,7 @@ Note:
 
      nhelp is under construction.
      
-     The 'update' will retain the file date and set the correct owner.
+     The 'update' will use 'cp' to preserve the file date and set the correct owner.
 
-</pre>
+</pre
 
