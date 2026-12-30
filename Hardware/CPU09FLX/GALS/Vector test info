@@ -5,10 +5,11 @@ FLX_1  - Many inputs > 8000 lines.
 
 FLX_2  - full equations tests, unused input pin's don't care state.
                 Test: DBEN_, DBDIR, MRDY_
+                  Tristate: pin 18
 
 FLX_3  - full equations tests, unused input pin's don't care state.
-                Test: DBEN_, DBDIR, MRDY_
-
+                Test: MRDY_
+                  Tristate: pin 18, pin 22, pin 23
 
 
 CdeJ

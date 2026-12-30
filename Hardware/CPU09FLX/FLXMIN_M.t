@@ -35,7 +35,9 @@ works now perfectly with a bus frequency of 2, 3, 4 and 5 MHz.
     the system will work with the FLXMIN card or 
     the FLXMIN_M without the MRDY jumper on 5MHz!
 
-
+2026-12-30
+    This card option is outdated.
+    But here are the latest updates nonetheless
 
 CdeJ
 

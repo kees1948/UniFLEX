@@ -28,7 +28,7 @@ PIN 14         DIV7           ; IN  x200-x3FF < DIV7   J1 pin C28
 PIN 15         DIV3           ; IN  x000-x07F < DIV3   J1 pin A28
 PIN 16         DIV4           ; IN  x080-x0FF < DIV4   J1 pin A4
 PIN 17         MRDY_          ; OUT > memory ready 
-PIN 18         SEL2_          ; OUT > 09FLP
+;PIN 18         SEL2_          ; tristate
 PIN 19         SEL1_          ; IN  x100-x17F < DIV5   J1 pin A3
 PIN 20         B_A5           ; IN 
 PIN 21         B_A4           ; IN
@@ -43,8 +43,6 @@ EQUATIONS
 ;     it works for all DIV's on 2K/4K ROM CPU09CMI
 
 DBEN_ = SEL1_
-
-;SEL2_ = VCC
 
 /DBDIR = ( SEL1_) + /(B_RW_ * (B_E + B_Q))
 
